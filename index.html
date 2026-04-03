@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LG Notas</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#060914;
+      --card:#171f3d;
+      --line:#2c3b73;
+      --text:#eef3ff;
+      --muted:#a9b4d0;
+      --primary:#2563eb;
+      --success:#16a34a;
+      --warn:#f59e0b;
+      --danger:#dc2626;
+      --white:#ffffff;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,var(--bg),var(--bg2));
+      color:var(--text);
+    }
+
+    .hidden{display:none!important}
+
+    .lock-screen{
+      min-height:100vh;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .lock-card{
+      width:min(100%,560px);
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 12px 30px rgba(0,0,0,.28);
+    }
+
+    .lock-card h2{margin-top:0}
+
+    .pix-box{
+      background:#0d1430;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      word-break:break-all;
+      color:var(--text);
+      font-size:13px;
+      text-align:left;
+      margin-top:12px;
+    }
+
+    .qr-wrap{
+      background:#fff;
+      border-radius:14px;
+      padding:12px;
+      display:inline-flex;
+      margin-top:14px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:16px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      margin-bottom:16px;
+      flex-wrap:wrap;
+      position:sticky;
+      top:0;
+      z-index:5;
+    }
+
+    .brand h1{margin:0;font-size:24px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tab-btn, button{
+      border:0;
+      border-radius:12px;
+      padding:11px 14px;
+      cursor:pointer;
+      font-weight:bold;
+      color:#fff;
+    }
+
+    .tab-btn{background:#23305f}
+    .tab-btn.active{background:var(--primary)}
+
+    .btn-primary{background:var(--primary)}
+    .btn-success{background:var(--success)}
+    .btn-warn{background:var(--warn);color:#111}
+    .btn-danger{background:var(--danger)}
+    .btn-ghost{
+      background:transparent;
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+
+    .panel h2{
+      margin-top:0;
+      font-size:20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .full{grid-column:1 / -1}
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:bold;
+    }
+
+    input, select, textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      background:#0d1430;
+      color:var(--text);
+      outline:none;
+    }
+
+    input[type="file"]{padding:10px}
+    textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .search-box{
+      display:flex;
+      gap:10px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
+    .search-box input{flex:1;min-width:220px}
+
+    .list{
+      display:grid;
+      gap:12px;
+      max-height:75vh;
+      overflow:auto;
+      padding-right:4px;
+    }
+
+    .item{
+      padding:14px;
+      border-radius:16px;
+      background:#0d1430;
+      border:1px solid var(--line);
+    }
+
+    .item h3{
+      margin:0 0 10px;
+      font-size:17px;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .ok{
+      background:rgba(22,163,74,.18);
+      color:#86efac;
+    }
+
+    .out{
+      background:rgba(245,158,11,.18);
+      color:#fde68a;
+    }
+
+    .expired{
+      background:rgba(220,38,38,.18);
+      color:#fca5a5;
+    }
+
+    .thumbs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .thumbs img{
+      width:90px;
+      height:90px;
+      object-fit:cover;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#111;
+    }
+
+    .note{
+      background:var(--white);
+      color:#111;
+      border-radius:16px;
+      padding:20px;
+      min-height:420px;
+    }
+
+    .note h2{
+      text-align:center;
+      margin-top:0;
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px 0;
+      border-bottom:1px solid #ddd;
+      flex-wrap:wrap;
+    }
+
+    .row strong{
+      min-width:160px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    .stat{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .stat small{
+      color:var(--muted);
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .stat strong{
+      font-size:22px;
+    }
+
+    .empty{
+      text-align:center;
+      color:var(--muted);
+      padding:24px;
+      border:1px dashed var(--line);
+      border-radius:16px;
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    .camera-help{
+      background:#101735;
+      border:1px dashed var(--line);
+      border-radius:12px;
+      padding:12px;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    @media (max-width:900px){
+      .grid,.form-grid,.stats,.meta{grid-template-columns:1fr}
+      .full{grid-column:auto}
+      .topbar{position:static}
+    }
+
+    @media print{
+      body{background:#fff}
+      .topbar,.form-panel,.history-panel,.stock-list-panel,.no-print,.license-panel{
+        display:none!important;
+      }
+      .panel{
+        background:#fff;
+        border:0;
+        padding:0;
+      }
+      .note{
+        box-shadow:none;
+        border:0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <h2>Pagamento da licença</h2>
+      <p id="lockMessage" class="small">
+        O período grátis terminou. Para continuar usando o sistema, faça o pagamento mensal de R$ 10,00 via PIX.
+      </p>
+
+      <div class="pix-box" id="lockPixPayload"></div>
+
+      <div class="actions" style="justify-content:center;">
+        <button class="btn-success" type="button" onclick="copyPixPayload()">Copiar código PIX</button>
+        <button class="btn-primary" type="button" onclick="copyPixKey()">Copiar chave PIX</button>
+      </div>
+
+      <div class="qr-wrap" id="lockQrWrap"></div>
+
+      <p class="small">
+        Após o vencimento, somente esta tela fica liberada.
+      </p>
+    </div>
+  </div>
+
+  <div id="mainApp" class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1 id="empresaTitulo">LG Notas</h1>
+        <p>Estoque de placas + garantia com 60 dias grátis</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="inicio">Início</button>
+        <button class="tab-btn" data-tab="estoque">Estoque de Placas</button>
+        <button class="tab-btn" data-tab="garantia">Garantia</button>
+        <button class="tab-btn" data-tab="config">Configurações</button>
+        <button class="tab-btn" data-tab="licenca">Licença</button>
+      </div>
+    </div>
+
+    <section id="inicio" class="tab-section">
+      <div class="stats">
+        <div class="stat">
+          <small>Total de placas</small>
+          <strong id="statPlacas">0</strong>
+        </div>
+        <div class="stat">
+          <small>Em estoque</small>
+          <strong id="statEmEstoque">0</strong>
+        </div>
+        <div class="stat">
+          <small>Total de garantias</small>
+          <strong id="statGarantias">0</strong>
+        </div>
+        <div class="stat">
+          <small>Garantias ativas</small>
+          <strong id="statGarantiasAtivas">0</strong>
+        </div>
+        <div class="stat">
+          <small>Status da licença</small>
+          <strong id="statLicenca">Ativa</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Resumo</h2>
+        <p style="color:var(--muted); line-height:1.7;">
+          Este sistema funciona offline e salva tudo no navegador. O estoque de placas é ilimitado dentro do espaço disponível no aparelho ou navegador.
+        </p>
+        <ul style="color:var(--muted); line-height:1.8;">
+          <li>Cadastro de placas com fotos</li>
+          <li>Busca por modelo, código e observações</li>
+          <li>Captura por câmera para foto da placa e etiqueta</li>
+          <li>Cadastro de garantia</li>
+          <li>Nota pronta para imprimir em PDF</li>
+          <li>Compartilhamento no WhatsApp</li>
+          <li>60 dias grátis</li>
+          <li>Cobrança de R$ 10,00 por mês no vencimento</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="estoque" class="tab-section hidden">
+      <div class="grid">
+        <div class="panel form-panel">
+          <h2>Cadastro de Placas</h2>
+          <form id="placaForm" class="form-grid">
+            <div>
+              <label>Marca da TV</label>
+              <input name="marcaTv" required />
+            </div>
+
+            <div>
+              <label>Modelo da TV</label>
+              <input name="modeloTv" required />
+            </div>
+
+            <div>
+              <label>Código da placa</label>
+              <input name="codigoPlaca" required />
+            </div>
+
+            <div>
+              <label>Tipo da placa</label>
+              <select name="tipoPlaca" required>
+                <option value="">Selecione</option>
+                <option>Principal</option>
+                <option>Fonte</option>
+                <option>T-Con</option>
+                <option>Inverter</option>
+                <option>Wi-Fi</option>
+                <option>Outra</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Quantidade</label>
+              <input name="quantidade" type="number" min="1" value="1" required />
+            </div>
+
+            <div>
+              <label>Localização</label>
+              <input name="localizacao" placeholder="Ex: Prateleira A - Caixa 2" />
+            </div>
+
+            <div>
+              <label>Status</label>
+              <select name="status">
+                <option value="EM_ESTOQUE">Em estoque</option>
+                <option value="SAIU">Saiu</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Foto da placa</label>
+              <input name="fotoPlaca" type="file" accept="image/*" capture="environment" />
+            </div>
+
+            <div>
+              <label>Foto da etiqueta/modelo</label>
+              <input name="fotoEtiqueta" type="file" accept="image/*" capture="environment" />
+            </div>
+
+            <div class="full">
+              <label>Observações</label>
+              <textarea name="observacoes"></textarea>
+            </div>
+
+            <div class="full">
+              <div class="actions">
+                <button class="btn-primary" type="submit">Salvar placa</button>
+                <button class="btn-ghost" type="reset">Limpar</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel stock-list-panel">
+          <h2>Lista de Placas</h2>
+
+          <div class="search-box">
+            <input id="placaSearch" placeholder="Buscar por marca, modelo, código, local ou observação" />
+            <button class="btn-primary" onclick="renderPlacas()">Buscar</button>
+          </div>
+
+          <div class="panel" style="padding:14px; margin-bottom:14px;">
+            <h3 style="margin-top:0;">Busca com câmera</h3>
+            <label>Fotografar placa/etiqueta</label>
+            <input id="cameraSearchImage" type="file" accept="image/*" capture="environment" />
+            <label style="margin-top:10px;">Texto reconhecido/manual para buscar</label>
+            <input id="cameraSearchText" placeholder="Digite o código/modelo visto na foto" />
+            <div class="actions">
+              <button class="btn-success" type="button" onclick="buscarPorCameraAssistida()">Buscar pela foto</button>
+              <button class="btn-ghost" type="button" onclick="limparBuscaCamera()">Limpar busca da câmera</button>
+            </div>
+            <div class="camera-help">
+              Esta versão HTML usa a câmera para capturar a foto e ajudar na busca. O reconhecimento automático do texto da placa fica mais confiável em APK Android nativo.
+            </div>
+            <div class="thumbs" id="cameraSearchPreview"></div>
+          </div>
+
+          <div id="placaList" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="garantia" class="tab-section hidden">
+      <div class="grid">
+        <div class="panel form-panel">
+          <h2>Cadastro da Garantia</h2>
+
+          <div class="form-grid">
+            <div class="full">
+              <label>Nome da eletrônica</label>
+              <input id="nomeEletronica" placeholder="Ex: Eletrônica Ramos" />
+            </div>
+
+            <div>
+              <label>Entrada da TV</label>
+              <input id="entradaTv" type="date" />
+            </div>
+
+            <div>
+              <label>Modelo da TV</label>
+              <input id="modeloTvGarantia" placeholder="Ex: LG 43LM6300" />
+            </div>
+
+            <div>
+              <label>Nome do cliente</label>
+              <input id="nomeCliente" placeholder="Nome do cliente" />
+            </div>
+
+            <div>
+              <label>Telefone</label>
+              <input id="telefone" placeholder="(91) 99999-9999" />
+            </div>
+
+            <div>
+              <label>Tempo de garantia (dias)</label>
+              <input id="tempoGarantia" type="number" min="1" value="90" />
+            </div>
+
+            <div class="full">
+              <label>Observações</label>
+              <textarea id="observacoesGarantia" placeholder="Digite observações do serviço..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" onclick="salvarGarantia()">Salvar garantia</button>
+            <button class="btn-success" onclick="gerarNota()">Gerar nota</button>
+            <button class="btn-warn" onclick="window.print()">Salvar PDF / Imprimir</button>
+            <button class="btn-success" onclick="compartilharWhatsApp()">Compartilhar WhatsApp</button>
+            <button class="btn-danger" onclick="limparFormularioGarantia()">Limpar</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Nota da Garantia</h2>
+          <div class="note" id="notaGarantia">
+            <h2>GARANTIA DE SERVIÇO</h2>
+            <p>Preencha os campos e clique em <b>Gerar nota</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel history-panel">
+        <h2>Histórico de Garantias</h2>
+        <div id="historicoGarantias"></div>
+      </div>
+    </section>
+
+    <section id="config" class="tab-section hidden">
+      <div class="panel">
+        <h2>Configurações</h2>
+        <div class="form-grid">
+          <div class="full">
+            <label>Nome da eletrônica</label>
+            <input id="configNomeEmpresa" placeholder="Ex: Eletrônica Ramos" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" onclick="salvarConfiguracao()">Salvar configuração</button>
+          <button class="btn-danger" onclick="apagarTodosDados()">Apagar todos os dados</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="licenca" class="tab-section hidden">
+      <div class="grid">
+        <div class="panel license-panel">
+          <h2>Licença do APK</h2>
+          <div class="form-grid">
+            <div>
+              <label>Período grátis</label>
+              <input id="trialDaysView" value="60 dias" disabled />
+            </div>
+
+            <div>
+              <label>Mensalidade</label>
+              <input id="amountView" value="R$ 10,00" disabled />
+            </div>
+
+            <div>
+              <label>Status atual</label>
+              <input id="licenseStatusView" value="Teste grátis ativo" disabled />
+            </div>
+
+            <div>
+              <label>Início do teste</label>
+              <input id="trialStartView" disabled />
+            </div>
+
+            <div>
+              <label>Vencimento</label>
+              <input id="trialEndView" disabled />
+            </div>
+
+            <div class="full">
+              <label>Chave PIX</label>
+              <input id="pixKeyView" disabled />
+            </div>
+
+            <div class="full">
+              <div class="actions">
+                <button class="btn-warn" type="button" onclick="forceCheckLicense()">Verificar licença</button>
+                <button class="btn-success" type="button" onclick="copyPixKey()">Copiar chave PIX</button>
+                <button class="btn-primary" type="button" onclick="openBillingScreen()">Abrir cobrança</button>
+                <button class="btn-danger" type="button" onclick="resetLicenseTrial()">Reiniciar teste</button>
+              </div>
+            </div>
+
+            <div class="full">
+              <p class="small">
+                A cobrança fica escondida durante os 60 dias grátis. Só aparece quando vencer. Nesta versão HTML, a confirmação do pagamento não é automática.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel license-panel">
+          <h2>QR Code PIX</h2>
+          <div id="licencaQrBox" class="empty">O QR Code será mostrado no vencimento ou ao abrir a cobrança.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      placas: "app_placas_ilimitado",
+      garantias: "app_garantias_notas",
+      config: "app_config_empresa",
+      license: "app_license_data"
+    };
+
+    const LICENSE_SETTINGS = {
+      trialDays: 60,
+      pixKey: "64cc0d42-366c-4df0-b0cc-37722b6a4d89",
+      merchantName: "LG NOTAS",
+      merchantCity: "BELEM",
+      amount: "10.00",
+      monthlyLabel: "R$ 10,00 / mês"
+    };
+
+    let garantiaSelecionada = null;
+
+    function load(key, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getPlacas() {
+      return load(STORAGE_KEYS.placas, []);
+    }
+
+    function getGarantias() {
+      return load(STORAGE_KEYS.garantias, []);
+    }
+
+    function getConfig() {
+      return load(STORAGE_KEYS.config, {
+        nomeEmpresa: "LG Notas"
+      });
+    }
+
+    function getLicense() {
+      const current = load(STORAGE_KEYS.license, null);
+      if (current) return current;
+
+      const startedAt = todayIso();
+      const expiresAt = addDays(startedAt, LICENSE_SETTINGS.trialDays);
+
+      const license = {
+        startedAt,
+        expiresAt,
+        paid: false,
+        paidAt: "",
+        hiddenUntilDue: true
+      };
+
+      save(STORAGE_KEYS.license, license);
+      return license;
+    }
+
+    function todayIso() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatarData(data) {
+      if (!data) return "";
+      const d = new Date(data + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return data;
+      return d.toLocaleDateString("pt-BR");
+    }
+
+    function addDays(data, dias) {
+      const d = new Date(data + "T00:00:00");
+      d.setDate(d.getDate() + Number(dias));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function statusGarantia(validade) {
+      const hoje = new Date();
+      hoje.setHours(0,0,0,0);
+      const v = new Date(validade + "T00:00:00");
+      return v >= hoje ? "EM_GARANTIA" : "EXPIRADA";
+    }
+
+    function badgeStatus(status) {
+      if (status === "EM_ESTOQUE") return '<span class="badge ok">Em estoque</span>';
+      if (status === "SAIU") return '<span class="badge out">Saiu</span>';
+      if (status === "EM_GARANTIA") return '<span class="badge ok">Em garantia</span>';
+      return '<span class="badge expired">Expirada</span>';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelector(`[data-tab="${tabId}"]`).classList.add("active");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    function aplicarConfiguracao() {
+      const config = getConfig();
+      document.getElementById("empresaTitulo").textContent = config.nomeEmpresa || "LG Notas";
+      document.getElementById("configNomeEmpresa").value = config.nomeEmpresa || "";
+      document.getElementById("nomeEletronica").value = config.nomeEmpresa || "";
+    }
+
+    function salvarConfiguracao() {
+      const nomeEmpresa = document.getElementById("configNomeEmpresa").value || "LG Notas";
+      save(STORAGE_KEYS.config, { nomeEmpresa });
+      aplicarConfiguracao();
+      alert("Configuração salva.");
+    }
+
+    document.getElementById("placaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const data = new FormData(form);
+      const placas = getPlacas();
+
+      const placa = {
+        id: uid(),
+        marcaTv: data.get("marcaTv"),
+        modeloTv: data.get("modeloTv"),
+        codigoPlaca: data.get("codigoPlaca"),
+        tipoPlaca: data.get("tipoPlaca"),
+        quantidade: Number(data.get("quantidade") || 1),
+        localizacao: data.get("localizacao"),
+        status: data.get("status"),
+        observacoes: data.get("observacoes"),
+        fotoPlaca: await fileToBase64(data.get("fotoPlaca")),
+        fotoEtiqueta: await fileToBase64(data.get("fotoEtiqueta")),
+        createdAt: new Date().toISOString()
+      };
+
+      placas.unshift(placa);
+      save(STORAGE_KEYS.placas, placas);
+      form.reset();
+      alert("Placa salva com sucesso.");
+      renderAll();
+    });
+
+    function renderPlacas() {
+      const list = document.getElementById("placaList");
+      const term = (document.getElementById("placaSearch").value || "").toLowerCase().trim();
+      const cameraTerm = (document.getElementById("cameraSearchText").value || "").toLowerCase().trim();
+      const mergedTerm = `${term} ${cameraTerm}`.trim();
+
+      const placas = getPlacas().filter(p => {
+        const hay = `${p.marcaTv} ${p.modeloTv} ${p.codigoPlaca} ${p.tipoPlaca} ${p.localizacao} ${p.observacoes}`.toLowerCase();
+        return !mergedTerm || hay.includes(mergedTerm);
+      });
+
+      if (!placas.length) {
+        list.innerHTML = '<div class="empty">Nenhuma placa cadastrada.</div>';
+        return;
+      }
+
+      list.innerHTML = placas.map(p => `
+        <div class="item">
+          <h3>${escapeHtml(p.modeloTv)} - ${escapeHtml(p.codigoPlaca)}</h3>
+          <div class="meta">
+            <div><b>Marca:</b> ${escapeHtml(p.marcaTv)}</div>
+            <div><b>Tipo:</b> ${escapeHtml(p.tipoPlaca)}</div>
+            <div><b>Quantidade:</b> ${escapeHtml(p.quantidade)}</div>
+            <div><b>Local:</b> ${escapeHtml(p.localizacao || "-")}</div>
+          </div>
+          ${badgeStatus(p.status)}
+          ${p.observacoes ? `<p style="color:var(--muted)">${escapeHtml(p.observacoes)}</p>` : ""}
+          <div class="thumbs">
+            ${p.fotoPlaca ? `<img src="${p.fotoPlaca}" alt="Foto da placa">` : ""}
+            ${p.fotoEtiqueta ? `<img src="${p.fotoEtiqueta}" alt="Foto da etiqueta">` : ""}
+          </div>
+          <div class="actions">
+            <button class="btn-success" onclick="alternarStatusPlaca('${p.id}')">Alternar status</button>
+            <button class="btn-danger" onclick="excluirPlaca('${p.id}')">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function alternarStatusPlaca(id) {
+      const placas = getPlacas().map(p => {
+        if (p.id === id) {
+          return { ...p, status: p.status === "EM_ESTOQUE" ? "SAIU" : "EM_ESTOQUE" };
+        }
+        return p;
+      });
+
+      save(STORAGE_KEYS.placas, placas);
+      renderAll();
+    }
+
+    function excluirPlaca(id) {
+      const placas = getPlacas().filter(p => p.id !== id);
+      save(STORAGE_KEYS.placas, placas);
+      renderAll();
+    }
+
+    function buscarPorCameraAssistida() {
+      renderPlacas();
+      setTab("estoque");
+    }
+
+    function limparBuscaCamera() {
+      document.getElementById("cameraSearchText").value = "";
+      document.getElementById("cameraSearchImage").value = "";
+      document.getElementById("cameraSearchPreview").innerHTML = "";
+      renderPlacas();
+    }
+
+    document.getElementById("cameraSearchImage").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      const preview = document.getElementById("cameraSearchPreview");
+      preview.innerHTML = "";
+      if (!file) return;
+
+      const base64 = await fileToBase64(file);
+      preview.innerHTML = `<img src="${base64}" alt="Foto da busca por câmera">`;
+    });
+
+    function gerarNota() {
+      const nomeEletronica = document.getElementById("nomeEletronica").value || getConfig().nomeEmpresa || "LG Notas";
+      const entradaTv = document.getElementById("entradaTv").value;
+      const modeloTv = document.getElementById("modeloTvGarantia").value;
+      const nomeCliente = document.getElementById("nomeCliente").value;
+      const telefone = document.getElementById("telefone").value;
+      const tempoGarantia = document.getElementById("tempoGarantia").value;
+      const observacoes = document.getElementById("observacoesGarantia").value;
+
+      const validade = entradaTv ? addDays(entradaTv, tempoGarantia || 0) : "";
+
+      document.getElementById("empresaTitulo").textContent = nomeEletronica;
+
+      document.getElementById("notaGarantia").innerHTML = `
+        <h2>${escapeHtml(nomeEletronica)}</h2>
+        <h2>GARANTIA DE SERVIÇO</h2>
+        <div class="row"><strong>Entrada da TV</strong><span>${formatarData(entradaTv)}</span></div>
+        <div class="row"><strong>Modelo da TV</strong><span>${escapeHtml(modeloTv)}</span></div>
+        <div class="row"><strong>Nome do cliente</strong><span>${escapeHtml(nomeCliente)}</span></div>
+        <div class="row"><strong>Tempo de garantia</strong><span>${escapeHtml(tempoGarantia)} dias</span></div>
+        <div class="row"><strong>Telefone</strong><span>${escapeHtml(telefone || "-")}</span></div>
+        <div class="row"><strong>Validade</strong><span>${formatarData(validade)}</span></div>
+        <div class="row"><strong>Observações</strong><span>${escapeHtml(observacoes || "-")}</span></div>
+        <p style="margin-top:24px; text-align:center;">Obrigado pela preferência!</p>
+      `;
+    }
+
+    function salvarGarantia() {
+      const nomeEletronica = document.getElementById("nomeEletronica").value || getConfig().nomeEmpresa || "LG Notas";
+      const entradaTv = document.getElementById("entradaTv").value;
+      const modeloTv = document.getElementById("modeloTvGarantia").value;
+      const nomeCliente = document.getElementById("nomeCliente").value;
+      const telefone = document.getElementById("telefone").value;
+      const tempoGarantia = document.getElementById("tempoGarantia").value;
+      const observacoes = document.getElementById("observacoesGarantia").value;
+
+      if (!entradaTv || !modeloTv || !nomeCliente || !tempoGarantia) {
+        alert("Preencha os campos obrigatórios.");
+        return;
+      }
+
+      const validade = addDays(entradaTv, tempoGarantia);
+
+      const item = {
+        id: uid(),
+        nomeEletronica,
+        entradaTv,
+        modeloTv,
+        nomeCliente,
+        telefone,
+        tempoGarantia,
+        observacoes,
+        validade,
+        status: statusGarantia(validade),
+        createdAt: new Date().toISOString()
+      };
+
+      const lista = getGarantias();
+      lista.unshift(item);
+      save(STORAGE_KEYS.garantias, lista);
+      garantiaSelecionada = item.id;
+
+      gerarNota();
+      renderHistoricoGarantias();
+      renderDashboard();
+      alert("Garantia salva com sucesso.");
+    }
+
+    function renderHistoricoGarantias() {
+      const lista = getGarantias().map(item => ({
+        ...item,
+        status: statusGarantia(item.validade)
+      }));
+      save(STORAGE_KEYS.garantias, lista);
+
+      const box = document.getElementById("historicoGarantias");
+
+      if (!lista.length) {
+        box.innerHTML = '<div class="empty">Nenhuma garantia cadastrada.</div>';
+        return;
+      }
+
+      box.innerHTML = lista.map(item => `
+        <div class="item">
+          <h3>${escapeHtml(item.nomeCliente)} - ${escapeHtml(item.modeloTv)}</h3>
+          <div class="meta">
+            <div><b>Entrada:</b> ${formatarData(item.entradaTv)}</div>
+            <div><b>Validade:</b> ${formatarData(item.validade)}</div>
+            <div><b>Telefone:</b> ${escapeHtml(item.telefone || "-")}</div>
+            <div><b>Garantia:</b> ${escapeHtml(item.tempoGarantia)} dias</div>
+          </div>
+          ${badgeStatus(item.status)}
+          ${item.observacoes ? `<p style="color:var(--muted)">${escapeHtml(item.observacoes)}</p>` : ""}
+          <div class="actions no-print">
+            <button class="btn-primary" onclick="carregarNota('${item.id}')">Abrir nota</button>
+            <button class="btn-danger" onclick="excluirGarantia('${item.id}')">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function carregarNota(id) {
+      const lista = getGarantias();
+      const item = lista.find(g => g.id === id);
+      if (!item) return;
+
+      garantiaSelecionada = id;
+
+      document.getElementById("nomeEletronica").value = item.nomeEletronica || "";
+      document.getElementById("entradaTv").value = item.entradaTv || "";
+      document.getElementById("modeloTvGarantia").value = item.modeloTv || "";
+      document.getElementById("nomeCliente").value = item.nomeCliente || "";
+      document.getElementById("telefone").value = item.telefone || "";
+      document.getElementById("tempoGarantia").value = item.tempoGarantia || "90";
+      document.getElementById("observacoesGarantia").value = item.observacoes || "";
+
+      gerarNota();
+      setTab("garantia");
+    }
+
+    function excluirGarantia(id) {
+      const lista = getGarantias().filter(item => item.id !== id);
+      save(STORAGE_KEYS.garantias, lista);
+
+      if (garantiaSelecionada === id) garantiaSelecionada = null;
+
+      renderAll();
+      alert("Garantia excluída.");
+    }
+
+    function compartilharWhatsApp() {
+      const nomeEletronica = document.getElementById("nomeEletronica").value || getConfig().nomeEmpresa || "LG Notas";
+      const entradaTv = document.getElementById("entradaTv").value;
+      const modeloTv = document.getElementById("modeloTvGarantia").value;
+      const nomeCliente = document.getElementById("nomeCliente").value;
+      const telefone = document.getElementById("telefone").value;
+      const tempoGarantia = document.getElementById("tempoGarantia").value;
+      const observacoes = document.getElementById("observacoesGarantia").value;
+      const validade = entradaTv ? addDays(entradaTv, tempoGarantia || 0) : "";
+
+      const msg = [
+        `*${nomeEletronica}*`,
+        "",
+        "*GARANTIA DE SERVIÇO*",
+        `Entrada da TV: ${formatarData(entradaTv)}`,
+        `Modelo da TV: ${modeloTv}`,
+        `Nome do cliente: ${nomeCliente}`,
+        `Tempo de garantia: ${tempoGarantia} dias`,
+        `Telefone: ${telefone}`,
+        `Validade: ${formatarData(validade)}`,
+        `Observações: ${observacoes || "-"}`,
+        "",
+        "Obrigado pela preferência!"
+      ].join("\n");
+
+      const link = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(link, "_blank");
+    }
+
+    function limparFormularioGarantia() {
+      document.getElementById("nomeEletronica").value = getConfig().nomeEmpresa || "";
+      document.getElementById("entradaTv").value = "";
+      document.getElementById("modeloTvGarantia").value = "";
+      document.getElementById("nomeCliente").value = "";
+      document.getElementById("telefone").value = "";
+      document.getElementById("tempoGarantia").value = "90";
+      document.getElementById("observacoesGarantia").value = "";
+
+      document.getElementById("notaGarantia").innerHTML = `
+        <h2>GARANTIA DE SERVIÇO</h2>
+        <p>Preencha os campos e clique em <b>Gerar nota</b>.</p>
+      `;
+    }
+
+    function renderDashboard() {
+      const placas = getPlacas();
+      const garantias = getGarantias().map(g => ({
+        ...g,
+        status: statusGarantia(g.validade)
+      }));
+
+      const expired = isLicenseExpired();
+      const lic = getLicense();
+
+      document.getElementById("statPlacas").textContent = placas.length;
+      document.getElementById("statEmEstoque").textContent = placas.filter(p => p.status === "EM_ESTOQUE").length;
+      document.getElementById("statGarantias").textContent = garantias.length;
+      document.getElementById("statGarantiasAtivas").textContent = garantias.filter(g => g.status === "EM_GARANTIA").length;
+      document.getElementById("statLicenca").textContent = lic.paid ? "Paga" : (expired ? "Vencida" : "Ativa");
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function crc16(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) crc = (crc << 1) ^ 0x1021;
+          else crc <<= 1;
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function emv(id, value) {
+      const v = String(value);
+      return id + pad2(v.length) + v;
+    }
+
+    function buildPixPayload() {
+      const gui = emv("00", "br.gov.bcb.pix");
+      const key = emv("01", LICENSE_SETTINGS.pixKey);
+      const merchantAccount = emv("26", gui + key);
+      const amount = emv("54", LICENSE_SETTINGS.amount);
+
+      const payload =
+        emv("00", "01") +
+        emv("01", "12") +
+        merchantAccount +
+        emv("52", "0000") +
+        emv("53", "986") +
+        amount +
+        emv("58", "BR") +
+        emv("59", LICENSE_SETTINGS.merchantName.slice(0, 25)) +
+        emv("60", LICENSE_SETTINGS.merchantCity.slice(0, 15)) +
+        emv("62", emv("05", "LICENCAAPK")) +
+        "6304";
+
+      return payload + crc16(payload);
+    }
+
+    function isLicenseExpired() {
+      const lic = getLicense();
+      if (lic.paid) return false;
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      const exp = new Date(lic.expiresAt + "T00:00:00");
+      return today >= exp;
+    }
+
+    function renderLicenseUI() {
+      const lic = getLicense();
+      const expired = isLicenseExpired();
+      const status = lic.paid ? "Pago / liberado" : (expired ? "Pagamento pendente" : "Teste grátis ativo");
+
+      document.getElementById("licenseStatusView").value = status;
+      document.getElementById("trialStartView").value = formatarData(lic.startedAt);
+      document.getElementById("trialEndView").value = formatarData(lic.expiresAt);
+      document.getElementById("pixKeyView").value = LICENSE_SETTINGS.pixKey;
+      document.getElementById("amountView").value = "R$ 10,00";
+
+      if (expired && !lic.paid && lic.hiddenUntilDue) {
+        enforceAppLock();
+      } else {
+        releaseAppLock();
+      }
+    }
+
+    function forceCheckLicense() {
+      renderLicenseUI();
+      if (isLicenseExpired() && !getLicense().paid) {
+        enforceAppLock();
+      } else {
+        alert("Licença ainda dentro do período grátis.");
+      }
+    }
+
+    function resetLicenseTrial() {
+      const ok = confirm("Reiniciar o teste grátis de 60 dias?");
+      if (!ok) return;
+      localStorage.removeItem(STORAGE_KEYS.license);
+      releaseAppLock();
+      renderAll();
+      alert("Teste reiniciado.");
+    }
+
+    function openBillingScreen() {
+      const payload = buildPixPayload();
+      const qrUrl = "https://quickchart.io/qr?text=" + encodeURIComponent(payload) + "&size=260";
+
+      const licencaBox = document.getElementById("licencaQrBox");
+      licencaBox.innerHTML = `
+        <div style="text-align:center;">
+          <div class="qr-wrap">
+            <img src="${qrUrl}" alt="QR Code PIX" width="260" height="260">
+          </div>
+          <div class="pix-box" style="margin-top:12px;">${payload}</div>
+        </div>
+      `;
+    }
+
+    function copyPixPayload() {
+      const payload = buildPixPayload();
+      navigator.clipboard.writeText(payload).then(() => alert("Código PIX copiado."));
+    }
+
+    function copyPixKey() {
+      navigator.clipboard.writeText(LICENSE_SETTINGS.pixKey).then(() => alert("Chave PIX copiada."));
+    }
+
+    function enforceAppLock() {
+      const lic = getLicense();
+      const payload = buildPixPayload();
+      const qrUrl = "https://quickchart.io/qr?text=" + encodeURIComponent(payload) + "&size=260";
+
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+      document.getElementById("lockPixPayload").textContent = payload;
+      document.getElementById("lockQrWrap").innerHTML = `<img src="${qrUrl}" alt="QR Code PIX" width="260" height="260">`;
+      document.getElementById("lockMessage").textContent =
+        `Seu teste grátis iniciado em ${formatarData(lic.startedAt)} venceu em ${formatarData(lic.expiresAt)}. ` +
+        `Para continuar usando o sistema, faça o pagamento mensal de ${LICENSE_SETTINGS.monthlyLabel} via PIX.`;
+    }
+
+    function releaseAppLock() {
+      document.getElementById("mainApp").style.display = "";
+      document.getElementById("lockScreen").style.display = "none";
+    }
+
+    function apagarTodosDados() {
+      const ok = confirm("Tem certeza que deseja apagar placas, garantias e configurações?");
+      if (!ok) return;
+
+      localStorage.removeItem(STORAGE_KEYS.placas);
+      localStorage.removeItem(STORAGE_KEYS.garantias);
+      localStorage.removeItem(STORAGE_KEYS.config);
+
+      garantiaSelecionada = null;
+      aplicarConfiguracao();
+      limparFormularioGarantia();
+      renderAll();
+      alert("Todos os dados foram apagados.");
+    }
+
+    function renderAll() {
+      aplicarConfiguracao();
+      renderDashboard();
+      renderPlacas();
+      renderHistoricoGarantias();
+      renderLicenseUI();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
